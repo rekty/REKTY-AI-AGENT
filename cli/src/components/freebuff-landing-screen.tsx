@@ -89,7 +89,7 @@ const getLimitedModeNotice = (
 
 function getTakeoverErrorMessage(failure: FreebuffSessionFailure): string {
   if (failure.type === 'http' && failure.statusCode === 503) {
-    return "Freebuff is busy and couldn't complete the takeover yet."
+    return "REKTY AI Agent is busy and couldn't complete the takeover yet."
   }
   if (failure.type === 'timeout') {
     return failure.outcomeUnknown
@@ -99,7 +99,7 @@ function getTakeoverErrorMessage(failure: FreebuffSessionFailure): string {
         : 'The takeover request timed out.'
   }
   if (failure.outcomeUnknown) {
-    return "Freebuff couldn't confirm whether the takeover succeeded. Check the warning, then retry if you still want to take over."
+    return "REKTY AI Agent couldn't confirm whether the takeover succeeded. Check the warning, then retry if you still want to take over."
   }
   return failure.message.trim()
     ? `Takeover failed: ${failure.message}`
@@ -208,7 +208,7 @@ export const TakeoverPrompt: React.FC<{
       }}
     >
       <text style={{ fg: theme.foreground }} attributes={TextAttributes.BOLD}>
-        Freebuff is already running
+        REKTY AI Agent is already running
       </text>
 
       <text style={{ fg: theme.muted }}>
@@ -746,7 +746,7 @@ export const FreebuffLandingScreen: React.FC<FreebuffLandingScreenProps> = ({
                         <span fg={theme.foreground}>{session.countryCode}</span>
                       </>
                     )}
-                    . Freebuff can't be used from VPN, proxy, or Tor traffic.
+                    . REKTY AI Agent can't be used from VPN, proxy, or Tor traffic.
                     Disable it and restart Freebuff to try again.
                   </>
                 ) : session.countryCode === 'UNKNOWN' ? (
@@ -835,7 +835,7 @@ export const FreebuffLandingScreen: React.FC<FreebuffLandingScreenProps> = ({
               </text>
               <text style={{ fg: theme.muted, wrapMode: 'word' }}>
                 {session.activeUsersForIp} other people are already using
-                Freebuff from your network, which is the most we allow at once.
+                REKTY AI Agent from your network, which is the most we allow at once.
                 Try again in{' '}
                 <span fg={theme.foreground}>
                   {formatRetryAfter(session.retryAfterMs)}

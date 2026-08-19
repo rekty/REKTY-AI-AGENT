@@ -93,18 +93,18 @@ export function getLogoBlockColor(
 
 /**
  * Get the accent color for the logo based on theme and terminal capabilities.
- * Returns the primary green color with appropriate fallback.
+ * Returns the primary blue color with appropriate fallback.
  */
 export function getLogoAccentColor(
   themeName: ThemeName,
   env: CliEnv = getCliEnv(),
 ): string {
   const isTruecolor = supportsTruecolor(env)
-  // The primary green color - 'lime' is CSS bright green
+  // GitHub Dark Blue accent color
   if (themeName === 'dark') {
-    return isTruecolor ? '#9EFC62' : 'lime'
+    return isTruecolor ? '#58A6FF' : 'cyan'
   }
-  return isTruecolor ? '#65A83E' : 'green'
+  return isTruecolor ? '#0969DA' : 'blue'
 }
 
 const IDE_THEME_INFERENCE = {
@@ -828,134 +828,136 @@ export function detectPlatformTheme(): ThemeName {
   return 'dark'
 }
 
+/**
+ * GitHub Dark Blue Theme for REKTY AI Agent
+ * Colors based on GitHub's dark blue theme
+ */
 const DEFAULT_CHAT_THEMES: Record<ThemeName, ChatTheme> = {
   dark: {
     name: 'dark',
-    // Core semantic colors
-    primary: '#9EFC62',
-    secondary: '#a3aed0',
-    success: '#22c55e',
-    error: '#ef4444',
-    warning: '#FFA500',
-    info: '#9EFC62',
-    link: '#3B82F6',
-    directory: '#9CA3AF',
+    // GitHub Dark Blue - Core semantic colors
+    primary: '#58A6FF',
+    secondary: '#8B949E',
+    success: '#3FB950',
+    error: '#F85149',
+    warning: '#D29922',
+    info: '#58A6FF',
+    link: '#58A6FF',
+    directory: '#8B949E',
 
-    // Neutral scale
-    foreground: '#f1f5f9',
+    // GitHub Dark Blue - Neutral scale
+    foreground: '#E6EDF3',
     background: 'transparent',
-    muted: '#acb3bf',
-    border: '#536175',
-    surface: '#202327',
-    surfaceHover: '#334155',
+    muted: '#8B949E',
+    border: '#30363D',
+    surface: '#161B22',
+    surfaceHover: '#21262D',
 
     // Context-specific
-    aiLine: '#6b7280',
-    userLine: '#9EFC62',
+    aiLine: '#8B949E',
+    userLine: '#58A6FF',
 
     // Agent backgrounds
-    agentToggleHeaderBg: '#f97316',
-    agentToggleExpandedBg: '#1d4ed8',
-    agentFocusedBg: '#334155',
-    agentContentBg: '#000000',
-    inputFg: '#f5f5f5',
-    inputFocusedFg: '#ffffff',
+    agentToggleHeaderBg: '#F85149',
+    agentToggleExpandedBg: '#1F6FEB',
+    agentFocusedBg: '#21262D',
+    agentContentBg: '#0D1117',
+    inputFg: '#E6EDF3',
+    inputFocusedFg: '#FFFFFF',
 
     // Mode toggles
-    modeFastBg: '#f97316',
-    modeFastText: '#f97316',
-    modeMaxBg: '#dc2626',
-    modeMaxText: '#dc2626',
-    modePlanBg: '#1e40af',
-    modePlanText: '#1e40af',
+    modeFastBg: '#F85149',
+    modeFastText: '#F85149',
+    modeMaxBg: '#DA3633',
+    modeMaxText: '#DA3633',
+    modePlanBg: '#1F6FEB',
+    modePlanText: '#1F6FEB',
 
     // Image card
-    imageCardBorder: '#6B7280',
+    imageCardBorder: '#8B949E',
 
-    // Markdown
+    // Markdown - GitHub Dark Blue
     markdown: {
-      // Dark mode: slightly darker gray for less brightness
-      codeBackground: '#374151',
-      codeHeaderFg: '#5b647a',
-      inlineCodeFg: '#FF8534',
-      codeTextFg: '#f1f5f9',
+      codeBackground: '#21262D',
+      codeHeaderFg: '#8B949E',
+      inlineCodeFg: '#79C0FF',
+      codeTextFg: '#E6EDF3',
       headingFg: {
-        1: '#facc15',
-        2: '#facc15',
-        3: '#facc15',
-        4: '#facc15',
-        5: '#facc15',
-        6: '#facc15',
+        1: '#58A6FF',
+        2: '#58A6FF',
+        3: '#58A6FF',
+        4: '#58A6FF',
+        5: '#58A6FF',
+        6: '#58A6FF',
       },
-      listBulletFg: '#a3aed0',
-      blockquoteBorderFg: '#334155',
-      blockquoteTextFg: '#e2e8f0',
-      dividerFg: '#283042',
+      listBulletFg: '#8B949E',
+      blockquoteBorderFg: '#30363D',
+      blockquoteTextFg: '#E6EDF3',
+      dividerFg: '#21262D',
       codeMonochrome: false,
     },
   },
   light: {
     name: 'light',
-    // Core semantic colors
-    primary: '#65A83E',
-    secondary: '#6b7280',
-    success: '#059669',
-    error: '#ef4444',
-    warning: '#F59E0B',
-    info: '#65A83E',
-    link: '#2563EB',
-    directory: '#6B7280',
+    // GitHub Light - Core semantic colors
+    primary: '#0969DA',
+    secondary: '#656D76',
+    success: '#1A7F37',
+    error: '#CF222E',
+    warning: '#9A6700',
+    info: '#0969DA',
+    link: '#0969DA',
+    directory: '#656D76',
 
-    // Neutral scale
-    foreground: '#111827',
+    // GitHub Light - Neutral scale
+    foreground: '#1F2328',
     background: 'transparent',
-    muted: '#6b7280',
-    border: '#d1d5db',
-    surface: '#f3f4f6',
-    surfaceHover: '#e5e7eb',
+    muted: '#656D76',
+    border: '#D0D7DE',
+    surface: '#F6F8FA',
+    surfaceHover: '#EAEEF2',
 
     // AI/User context
-    aiLine: '#6b7280',
-    userLine: '#65A83E',
+    aiLine: '#656D76',
+    userLine: '#0969DA',
 
     // Agent context
-    agentToggleHeaderBg: '#ea580c',
-    agentToggleExpandedBg: '#1d4ed8',
-    agentFocusedBg: '#f3f4f6',
-    agentContentBg: '#ffffff',
-    inputFg: '#111827',
+    agentToggleHeaderBg: '#CF222E',
+    agentToggleExpandedBg: '#0550AE',
+    agentFocusedBg: '#F6F8FA',
+    agentContentBg: '#FFFFFF',
+    inputFg: '#1F2328',
     inputFocusedFg: '#000000',
 
     // Mode toggles
-    modeFastBg: '#f97316',
-    modeFastText: '#f97316',
-    modeMaxBg: '#dc2626',
-    modeMaxText: '#dc2626',
-    modePlanBg: '#1e40af',
-    modePlanText: '#1e40af',
+    modeFastBg: '#CF222E',
+    modeFastText: '#CF222E',
+    modeMaxBg: '#A40E26',
+    modeMaxText: '#A40E26',
+    modePlanBg: '#0550AE',
+    modePlanText: '#0550AE',
 
     // Image card
-    imageCardBorder: '#6B7280',
+    imageCardBorder: '#656D76',
 
-    // Markdown
+    // Markdown - GitHub Light
     markdown: {
-      // Light mode: lighter gray background so inline code feels airy
-      codeBackground: '#f3f4f6',
-      codeHeaderFg: '#6b7280',
-      inlineCodeFg: '#C45A00',
-      codeTextFg: '#111827',
+      codeBackground: '#F6F8FA',
+      codeHeaderFg: '#656D76',
+      inlineCodeFg: '#0550AE',
+      codeTextFg: '#1F2328',
       headingFg: {
-        1: '#dc2626',
-        2: '#dc2626',
-        3: '#dc2626',
-        4: '#dc2626',
-        5: '#dc2626',
-        6: '#dc2626',
+        1: '#0969DA',
+        2: '#0969DA',
+        3: '#0969DA',
+        4: '#0969DA',
+        5: '#0969DA',
+        6: '#0969DA',
       },
-      listBulletFg: '#6b7280',
-      blockquoteBorderFg: '#d1d5db',
-      blockquoteTextFg: '#374151',
-      dividerFg: '#e5e7eb',
+      listBulletFg: '#656D76',
+      blockquoteBorderFg: '#D0D7DE',
+      blockquoteTextFg: '#1F2328',
+      dividerFg: '#EAEEF2',
       codeMonochrome: false,
     },
   },
