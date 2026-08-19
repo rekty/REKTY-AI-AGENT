@@ -1,0 +1,61 @@
+{
+  "name": "rekty-ai-agent",
+  "displayName": "REKTY AI Agent",
+  "description": "AI-powered coding assistant for VS Code terminal",
+  "version": "0.0.1",
+  "publisher": "rekty",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:rekty-ai-agent.start",
+    "onTerminalProfile:rekty-ai-agent"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "rekty-ai-agent.start",
+        "title": "REKTY AI Agent: Start"
+      },
+      {
+        "command": "rekty-ai-agent.newSession",
+        "title": "REKTY AI Agent: New Session"
+      }
+    ],
+    "terminalProfiles": [
+      {
+        "id": "rekty-ai-agent",
+        "title": "REKTY AI Agent",
+        "icon": "$(symbol-misc)"
+      }
+    ],
+    "configuration": {
+      "title": "REKTY AI Agent",
+      "properties": {
+        "rekty-ai-agent.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to REKTY AI Agent executable. Leave empty to auto-detect."
+        },
+        "rekty-ai-agent.defaultModel": {
+          "type": "string",
+          "default": "opencode/deepseek-v4-flash",
+          "description": "Default model to use"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "bun run build.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.0.0"
+  }
+}

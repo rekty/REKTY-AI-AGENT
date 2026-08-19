@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Source files (keep compiled output)
+src/
+
+# Build scripts
+build.ts
+bun.lock
+
+# Development files
+.vscode/
+.vscode-test/
+*.log
+.DS_Store
+
+# TypeScript config
+tsconfig*.json
+
+# Package manager
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Git
+.git
+.gitignore
+
+# Other
+*.tgz
+*.tar.gz
+.vsix
