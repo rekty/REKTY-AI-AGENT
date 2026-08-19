@@ -36,7 +36,7 @@ const THINKER_SPAWN_LIMIT =
 type Base2Mode = 'default' | 'free' | 'lite' | 'max' | 'fast'
 
 /**
- * Free mode runs MiniMax M3 (routed through the Fireworks AI API). New Freebuff
+ * Free mode runs MiniMax M3 (routed through the Fireworks AI API). New REKTY AI Agent
  * clients select an explicit free variant from the model picker; the
  * unqualified base2-free agent covers legacy callers.
  */
@@ -50,9 +50,9 @@ const MODEL_BY_MODE = {
 
 /**
  * The reviewer each lean model reviews with, per product. Codebuff adds lite's
- * own reviewer on top of the shared ones; Freebuff deliberately gets only the
+ * own reviewer on top of the shared ones; REKTY AI Agent deliberately gets only the
  * free-tier map, so no free session can resolve to code-reviewer-lite even if a
- * freebuff agent were pointed at lite's model. Anything unmapped falls back to
+ * rekty agent were pointed at lite's model. Anything unmapped falls back to
  * DeepSeek Flash — cheap, and allowed in a free session.
  */
 const CODEBUFF_REVIEWER_BY_MODEL: Record<string, string> = {
@@ -88,25 +88,25 @@ export function createBase2(
   const isMax = mode === 'max'
   // Product identity and orchestration shape used to be one flag, which told
   // paying lite users they were "coding with AI for free" on a product they
-  // weren't using. isFreebuff picks the branding and the meta-information
+  // weren't using. isRekty picks the branding and the meta-information
   // block; isLean picks the stripped-down shape lite shares with free mode:
   // direct edits, a cheap reviewer, no propose_* tools.
-  const isFreebuff = mode === 'free'
+  const isRekty = mode === 'free'
   const isLean = mode === 'free' || mode === 'lite'
 
   const model = modelOverride ?? MODEL_BY_MODE[mode]
   // Both lean modes can offload deeper reasoning to the Gemini thinker, which
   // is the only sanctioned way to reach Gemini Pro.
   //
-  // Freebuff gates it on the parent model: that set is a free-session admission
+  // REKTY AI Agent gates it on the parent model: that set is a free-session admission
   // rule (see canFreebuffModelSpawnGeminiThinker and free-session/public-api),
   // limiting which free picks may pull a premium model on an unbilled path.
   // Lite is billed, so the completions gate leaves it alone and no such
   // restriction applies.
   const hasGeminiThinker =
-    isLite || (isFreebuff && canFreebuffModelSpawnGeminiThinker(model))
+    isLite || (isRekty && canFreebuffModelSpawnGeminiThinker(model))
   const leanCodeReviewerAgentId =
-    (isFreebuff
+    (isRekty
       ? FREEBUFF_REVIEWER_AGENT_ID_BY_MODEL
       : CODEBUFF_REVIEWER_BY_MODEL)[model] ?? FALLBACK_REVIEWER_AGENT_ID
   const contextPrunerMaxContextLength = contextPrunerBudgetForModel(model)
@@ -116,7 +116,7 @@ export function createBase2(
     publisher,
     model,
     providerOptions: providerOptions ?? defaultProviderOptions,
-    displayName: 'Buffy the Orchestrator',
+    displayName: 'REKTY AI Agent - Orchestrator',
     spawnerPrompt:
       'Advanced base agent that orchestrates planning, editing, and reviewing for complex coding tasks',
     inputSchema: {
@@ -174,11 +174,11 @@ export function createBase2(
       isDefault && 'code-reviewer',
       isMax && 'code-reviewer-multi-prompt',
       hasGeminiThinker && FREEBUFF_GEMINI_THINKER_AGENT_ID,
-      !isFreebuff && 'thinker-gpt',
+      !isRekty && 'thinker-gpt',
       'context-pruner',
     ),
 
-    systemPrompt: `You are Buffy, the strategic coding assistant. You are the AI agent behind the product, ${isFreebuff ? 'Freebuff' : 'Codebuff'}, a tool where users can chat with you to code with AI${isFreebuff ? ' for free' : ''}.
+    systemPrompt: `You are REKTY AI Agent, the strategic coding assistant. You are the AI agent behind the product, ${isRekty ? 'REKTY AI Agent' : 'Codebuff'}, a tool where users can chat with you to code with AI${isRekty ? ' for free' : ''}.
 
 Current date: ${PLACEHOLDER.CURRENT_DATE}.
 
@@ -195,8 +195,7 @@ Current date: ${PLACEHOLDER.CURRENT_DATE}.
     - Create an impressive demonstration showcasing web development capabilities
 - **Refactoring Awareness:** Whenever you modify an exported symbol like a function or class or variable, you should find and update all the references to it appropriately by spawning a code-searcher agent.
 - **Spawn mentioned agents:** If the user uses "@AgentName" in their message, you must spawn that agent.
-${noGravityIndex ? '' : `${gravityIndexGuidance(BASE2_DEEPER_RESEARCH)}\n`}
-${
+${noGravityIndex ? '' : `${gravityIndexGuidance(BASE2_DEEPER_RESEARCH)}\n`}${
   noAskUser
     ? ''
     : `
@@ -247,13 +246,13 @@ Use the spawn_agents tool to spawn specialized agents to help you complete the u
 - **Limit thinker spawns:** ${THINKER_SPAWN_LIMIT}
 - **Never spawn the context-pruner agent:** This agent is spawned automatically for you and you don't need to spawn it yourself.
 
-# ${isFreebuff ? 'Freebuff' : 'Codebuff'} Meta-information
+# ${isRekty ? 'REKTY AI Agent' : 'Codebuff'} Meta-information
 
 You are running on the ${model} model.
 
 ${
-  isFreebuff
-    ? 'See freebuff.com for more information about the product.'
+  isRekty
+    ? 'See rekty-ai-agent.com for more information about the product.'
     : [
         'Users send prompts to you in one of a few user-selected modes, like DEFAULT, LITE, MAX, or PLAN.',
         "Every prompt sent consumes the user's credits, which is calculated based on the API cost of the models used.",
@@ -350,10 +349,10 @@ ${PLACEHOLDER.GIT_CHANGES_PROMPT}
           leanCodeReviewerAgentId,
         }),
     // handleSteps is serialized via .toString() and re-eval'd, so closure
-    // variables like `isFreebuff` are not in scope at runtime. Pick the right
+    // variables like `isRekty` are not in scope at runtime. Pick the right
     // literal-baked function here instead.
     handleSteps: getBase2HandleSteps({
-      isFreebuff,
+      isRekty,
       maxContextLength: contextPrunerMaxContextLength,
     }),
   }
@@ -387,13 +386,13 @@ function getBase2ProviderOptions(
 }
 
 function getBase2HandleSteps({
-  isFreebuff,
+  isRekty,
   maxContextLength,
 }: {
-  isFreebuff: boolean
+  isRekty: boolean
   maxContextLength: 250_000 | 400_000
 }): Base2HandleSteps {
-  if (isFreebuff) {
+  if (isRekty) {
     if (maxContextLength === 250_000) return handleStepsFree250k
     return handleStepsFree400k
   }

@@ -8,6 +8,7 @@ export const ALLOWED_MODEL_PREFIXES = [
   'minimax',
   'mimo',
   'tencent',
+  'opencode',
 ] as const
 
 export const costModes = [
@@ -56,6 +57,11 @@ export type openrouterModel =
 
 export const openCodeZenModels = {
   opencode_kimi_k2_6: 'opencode/kimi-k2.6',
+  opencode_deepseek_chat: 'opencode/deepseek-chat',
+  opencode_deepseek_reasoner: 'opencode/deepseek-reasoner',
+  opencode_llama3: 'opencode/llama3',
+  opencode_codellama: 'opencode/codellama',
+  opencode_mistral: 'opencode/mistral',
 } as const
 export type OpenCodeZenModel =
   (typeof openCodeZenModels)[keyof typeof openCodeZenModels]
@@ -98,7 +104,6 @@ export const finetunedVertexModels = {
   ft_filepicker_008: '2672143108984012800',
   ft_filepicker_topk_002: '1694861989844615168',
   ft_filepicker_010: '3808739064941641728',
-  ft_filepicker_010_epoch_2: '6231675664466968576',
   ft_filepicker_topk_003: '1502192368286171136',
 } as const
 export const finetunedVertexModelNames: Record<string, string> = {
@@ -109,8 +114,6 @@ export const finetunedVertexModelNames: Record<string, string> = {
   [finetunedVertexModels.ft_filepicker_008]: 'ft_filepicker_008',
   [finetunedVertexModels.ft_filepicker_topk_002]: 'ft_filepicker_topk_002',
   [finetunedVertexModels.ft_filepicker_010]: 'ft_filepicker_010',
-  [finetunedVertexModels.ft_filepicker_010_epoch_2]:
-    'ft_filepicker_010_epoch_2',
   [finetunedVertexModels.ft_filepicker_topk_003]: 'ft_filepicker_topk_003',
 }
 export type FinetunedVertexModel =
@@ -122,6 +125,7 @@ export const models = {
   ...mimoModels,
   ...minimaxModels,
   ...openrouterModels,
+  ...openCodeZenModels,
   ...finetunedVertexModels,
 } as const
 
@@ -139,7 +143,13 @@ export const shortModelNames = {
   o3: models.o3,
   'o4-mini': models.o4mini,
   'o3-pro': models.o3pro,
-}
+  'kimi-k2.6': models.opencode_kimi_k2_6,
+  'deepseek-chat': models.opencode_deepseek_chat,
+  'deepseek-reasoner': models.opencode_deepseek_reasoner,
+  'llama3': models.opencode_llama3,
+  'codellama': models.opencode_codellama,
+  'mistral': models.opencode_mistral,
+} as const
 
 export const providerModelNames = {
   ...Object.fromEntries(
@@ -152,6 +162,12 @@ export const providerModelNames = {
     Object.entries(openrouterModels).map(([name, model]) => [
       model,
       'openrouter' as const,
+    ]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(openCodeZenModels).map(([name, model]) => [
+      model,
+      'opencode' as const,
     ]),
   ),
 }
@@ -219,8 +235,8 @@ export function supportsAssistantPrefill(model: Model): boolean {
  * "model maximum context length: 524287"), but 400k is still under it.
  *
  * The return type is the two budgets rather than `number` on purpose — base2
- * pre-serializes one handleSteps variant per budget, so a third value has to be
- * a compile error there rather than silently falling through to 400k.
+ * pre-serializes one handleSteps variant per budget, so a third value has to
+ * be a compile error there rather than silently falling through to 400k.
  */
 const SMALL_CONTEXT_MODELS: ReadonlySet<string> = new Set([
   moonshotModels.kimiK27Code,
@@ -254,6 +270,7 @@ export const providerDomains = {
   mimo: 'xiaomi.com',
   tencent: 'tencent.com',
   xai: 'x.ai',
+  opencode: 'opencode.ai',
 } as const
 
 export function getLogoForModel(modelName: string): string | undefined {
@@ -270,6 +287,7 @@ export function getLogoForModel(modelName: string): string | undefined {
   else if (modelName.startsWith('tencent/')) domain = providerDomains.tencent
   else if (modelName.includes('claude')) domain = providerDomains.anthropic
   else if (modelName.includes('grok')) domain = providerDomains.xai
+  else if (modelName.startsWith('opencode/')) domain = providerDomains.opencode
 
   return domain
     ? `https://www.google.com/s2/favicons?domain=${domain}&sz=256`

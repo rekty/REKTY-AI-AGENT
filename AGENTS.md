@@ -1,6 +1,6 @@
-# Freebuff
+# REKTY AI Agent
 
-Freebuff is the public, free coding agent built from the Codebuff agent framework.
+REKTY AI Agent is the public, free coding agent built from the Codebuff agent framework.
 
 ## Key Technologies
 
@@ -19,7 +19,7 @@ Freebuff is the public, free coding agent built from the Codebuff agent framewor
 - `packages/agent-runtime/` - agent runtime and tool handling
 - `packages/code-map/` - source parsing helpers
 - `packages/llm-providers/` - public LLM provider shims
-- `freebuff/` - Freebuff CLI, release files, and e2e tests
+- `freebuff/` - REKTY AI Agent CLI, release files, and e2e tests
 - `scripts/tmux/` - tmux helpers for CLI testing
 
 ## Conventions
